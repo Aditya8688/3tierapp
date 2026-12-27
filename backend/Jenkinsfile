@@ -27,7 +27,7 @@ pipeline{
         }
         stage("test"){
             steps{
-		dir("backend){
+		dir("backend"){
                     sh "mvn test"
 		}
             }
