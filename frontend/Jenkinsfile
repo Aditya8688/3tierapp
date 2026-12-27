@@ -10,14 +10,33 @@ pipeline{
         }
         stage("validate"){
             steps{
-		dir("frontend"){
-                	sh """
-                    	dnf install -y npm
-                    
-                    	npm -v
-                """
-		}
+				dir("frontend"){
+		                	sh """		                    
+		                    	npm -v
+		                """
+				}
             }
         }
+		stage("install"){
+			steps{
+				dir("frontend"){
+					sh "npm install"
+				}
+			}
+		}
+		stage("Compile"){
+			steps{
+				dir("frontend"){
+					sh "npm run build"
+				}
+			}
+		}
+		stage("package"){
+			steps{
+				dir("frontend"){
+					sh "npm pack"
+				}
+			}
+		}
     }
 }
