@@ -48,5 +48,15 @@ pipeline{
 			"""
 		}
 	}
+	stage("del old cont"){
+		steps{
+			sh "docker rm -f backcont || true"
+		}
+	}
+	stage("run cont"){
+		steps{
+			sh "docker run -itd --name backcont -p 8888:8080 backimg"
+		}
+	}
     }
 }

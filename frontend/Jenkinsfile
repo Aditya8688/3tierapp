@@ -47,5 +47,15 @@ pipeline{
 				"""
 			}
 		}
+		stage("del old cont"){
+			steps{
+				sh " docker rm -f frontcont || true"
+			}
+		}
+		stage("run cont"){
+			steps{
+				sh "docker run -itd --name frontcont -p 8989:3000 frontimg"
+			}
+		}
     }
 }
