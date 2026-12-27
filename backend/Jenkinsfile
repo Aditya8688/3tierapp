@@ -10,33 +10,25 @@ pipeline{
         }
         stage("validate"){
             steps{
-                dir("backend"){
                     sh """
                         ls -l
                         mvn validate
                     """
-                }
             }
         }
         stage("compile"){
             steps{
-                dir("backend"){
-                    sh "mvn compile"
-                }
+		sh "mvn compile"
             }
         }
         stage("test"){
             steps{
-                dir("backend"){
                     sh "mvn test"
-                }
             }
         }
         stage("package"){
             steps{
-                dir("backend"){
                     sh "mvn package"
-                }
             }
         }
     }
