@@ -41,7 +41,11 @@ pipeline{
         }
 	stage("build"){
 		steps{
-			sh "docker build -t backimg /backend/"
+			sh """
+				docker rmi backimg
+				
+				docker build -t backimg ./backend/
+			"""
 		}
 	}
     }
