@@ -41,7 +41,7 @@ pipeline{
 		stage("build"){
 			steps{
 				sh """
-					docker rmi frontimg:v1.0
+					#docker rmi frontimg:v1.0
 				
 					docker build -t frontimg:v1.0 ./frontend/
 				"""
