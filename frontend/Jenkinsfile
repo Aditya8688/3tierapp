@@ -17,5 +17,26 @@ pipeline{
 				}
             }
         }
+		stage("install"){
+			steps{
+				dir("frontend"){
+					sh "npm install"
+				}
+			}
+		}
+		stage("Compile"){
+			steps{
+				dir("frontend"){
+					sh "npm run build"
+				}
+			}
+		}
+		stage("package"){
+			steps{
+				dir("frontend"){
+					sh "npm pack"
+				}
+			}
+		}
     }
 }
