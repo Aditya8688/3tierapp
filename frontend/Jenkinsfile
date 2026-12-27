@@ -10,13 +10,13 @@ pipeline{
         }
         stage("validate"){
             steps{
-		dir("frontend"){
-                	sh """
-                    	dnf install -y npm
-                    
-                    	npm -v
-                """
-		}
+				dir("frontend"){
+		                	sh """
+		                    	sudo dnf install -y npm
+		                    
+		                    	npm -v
+		                """
+				}
             }
         }
     }
