@@ -1,10 +1,12 @@
 FROM node:18.19.1-bullseye-slim
 
-ENV path /var/lib/jenkins/workspace/front-3tier/frontend/
-
 WORKDIR /app
 
 ADD threetier-frontend-1.0.0.tgz .
+
+WORKDIR /app/package
+
+RUN npm install
 
 EXPOSE 3000
 
