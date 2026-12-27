@@ -11,9 +11,7 @@ pipeline{
         stage("validate"){
             steps{
 				dir("frontend"){
-		                	sh """
-		                    	sudo dnf install -y npm
-		                    
+		                	sh """		                    
 		                    	npm -v
 		                """
 				}
