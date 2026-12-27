@@ -4,6 +4,6 @@ ENV path /var/lib/jenkins/workspace/back-3tier/backend/target
 
 WORKDIR /app
 
-COPY $path/backend-1.0.0.jar app.jar
+COPY /target/backend-1.0.0.jar app.jar
 
 CMD ["java","-jar","app.jar"]
