@@ -39,10 +39,10 @@ pipeline{
 		}
             }
         }
-		stage("build"){
-			steps{
-				sh "docker build -t frontimg /frontend/"
-			}
+	stage("build"){
+		steps{
+			sh "docker build -t backimg /backend/"
 		}
+	}
     }
 }
