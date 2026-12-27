@@ -40,7 +40,7 @@ pipeline{
 		}
 		stage("build"){
 			steps{
-				sh "docker build -t frontimg ."
+				sh "docker build -t frontimg ./frontend/"
 			}
 		}
     }
