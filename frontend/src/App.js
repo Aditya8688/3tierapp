@@ -4,7 +4,7 @@ import UserList from './components/UserList';
 import UserForm from './components/UserForm';
 import axios from 'axios';
 
-const API_URL = 'http://localhost:8080/api/users';
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080/api/users';
 
 function App() {
   const [users, setUsers] = useState([]);
