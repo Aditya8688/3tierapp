@@ -1,4 +1,4 @@
-# Three Tier Application
+# Three Tier Application EDITED
 
 A complete 3-tier architecture project with React frontend, Spring Boot backend, and MySQL database.
 
