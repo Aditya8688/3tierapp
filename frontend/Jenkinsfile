@@ -54,7 +54,7 @@ pipeline{
 		}
 		stage("run cont"){
 			steps{
-				sh "docker run -itd --name frontcont -p 8989:3000 frontimg"
+				sh "docker run -itd --name frontcont -p 8989:3000 frontimg:v1.0"
 			}
 		}
     }
